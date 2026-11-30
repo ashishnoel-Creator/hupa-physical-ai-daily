@@ -628,3 +628,20 @@ Daily review after November27. Full weekly review remains November27, nextDecemb
 - Logged-in X dated Latest search returned service error; three fallback groups covering all12required handles returned no usable results. Unitree Guardian original X403/video throttled. Its [official collection stack](https://www.unitree.com/cn/mobile/industry/DataCollection/) was readable, undated, and is kept separate from launch-specific claims. No new handles added on this Saturday.
 - New technical/industry sources include NEURA Aragón, Jetson community surround-view demo, Dayan and Zerith financing reports, PaXini Wuhan event report, Cangchao founder interview and26original preprints. arXiv new listings still showedNovember26; papers datedNovember23/25, discoveredtoday. Library totals1,943 (+33).
 - Parallel unavailable for insufficient credit; built-in public web and original reads used. Frontier-lab, regional/institutional and social coverage partial. No outreach, signups, applications, samples or commitments.
+
+
+## November 30, 2026 — dated source review and Monday additions
+
+Last successful briefing November28; this edition covers November29 gap without fabricating a daily. Initial30-day opportunity discovery completed September24; full programme review November27, nextDecember3.
+
+New relevant source routes (no invented X handles):
+- [GRAIL Genesis](https://grail-robotics.ai/open-call/genesis/): official grant for robotics datasets/capture/benchmarks, including ego tasks; deadline February10,2027 17:00CET. India absent from eligible establishment countries; detailed download links unresolved. Monitor amendments, technical annexes and eligibility; do not assume subcontracting permission.
+- [Hemlock founder launch](https://www.ycombinator.com/launches/WVM-hemlock-the-missing-force-signal-in-robotic-training-data): EMG/ego data supplier, not external collector intake.
+- [Avlys company feed](https://in.linkedin.com/company/avlys-ai): vendor/subvendor invitation and separate es-ES/zh-HK speech request. Readable company-feed posts; relative ages4d/1w, exact dates/permalinks unresolved. Mandate and allocation unverified.
+- [Enoch Pakanati / Dexset original](https://www.linkedin.com/posts/enochpjames_egocentric-physicalai-egocentricmono-activity-7531109632929624064-gzPe): existing mono ego inventory request, displayed5d. Original recovered after index-only discovery; requested supply is not a commissioned quota.
+
+Daily registry check: Reddit r/robotics,r/datasets,r/computervision,r/MachineLearning newest feeds403; four-community and site-wide request queries partial. Public LinkedIn above read; other originals restricted. YC general index thin; named launch read. Hacker News checked without corroborated new buyer. DeepReach/Praxis/Defined.ai plus Avala/Toloka/Encord, DataForce/OneForma and robotics marketplaces rechecked; no new verified allocation. Kinetic seller count changed, nonbinding demand-card count unchanged. Rilith/MAVY403; Opendatabay thin.
+
+GroPlex industrial licensing's advertised November28 deadline has passed; no verified extension. Keep other audio/OCR calls separate. New indexed-only India vendor lead was retained privately, not promoted as verified procurement.
+
+X public dated queries cover DrJimFan,tonyzzhao,physical_int,adcock_brett,svlevine,chelseabfinn,pabbeel,kkitani,JitendraMalikCV,Figure_robot,1x_tech,ericjang11; no substantive original recovered. Native browser unavailable. Parallel insufficient credit; built-in/direct sources used. arXiv category lists still datedNovember26, PI429; source coverage is partial.
