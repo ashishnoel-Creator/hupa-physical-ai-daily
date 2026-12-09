@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HuPa Physical AI Daily — Signal Digest</title>
+<meta name="description" content="HuPa daily intelligence digest on Physical AI: data, annotation, embedded systems, robotics, humanoids. Signal only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1A2D5C;        /* deep indigo - primary */
+  --ink-2: #4A4438;      /* warm body text */
+  --mute: #7A7466;       /* warm muted */
+  --mute-2: #9A958C;     /* lighter muted */
+  --paper: #F8F3E9;      /* warm cream background */
+  --paper-2: #F0EBDF;    /* warmer card */
+  --paper-3: #EAE2D0;    /* slightly stronger */
+  --hair: rgba(26, 45, 92, 0.12);
+  --hair-strong: rgba(26, 45, 92, 0.22);
+  --amber: #F4A300;      /* HuPa saffron */
+  --amber-soft: rgba(244, 163, 0, 0.12);
+  --amber-strong: rgba(244, 163, 0, 0.22);
+  --green: #0F5132;
+  --red: #B7402A;
+
+  --sidebar-w: 232px;
+  --header-h: 56px;
+  --content-w: 820px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  background: var(--paper);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink-2);
+  font-family: 'Geist', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.7;
+  font-feature-settings: "kern" 1, "liga" 1, "ss01" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Progress bar */
+.progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: transparent;
+  z-index: 200;
+}
+.progress-bar {
+  height: 100%;
+  background: var(--amber);
+  width: 0;
+  transition: width 0.08s linear;
+}
+
+/* Header */
+.header {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-w);
+  right: 0;
+  height: var(--header-h);
+  background: rgba(248, 243, 233, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--hair);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 36px;
+}
+.header-meta {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-weight: 500;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--mute);
+}
+.header-meta b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.header-meta i {
+  color: var(--amber);
+  font-style: normal;
+  padding: 0 4px;
+}
+.pdf-btn {
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+  padding: 9px 16px;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 0;
+  text-decoration: none;
+}
+.pdf-btn:hover {
+  background: var(--amber);
+  color: var(--ink);
+  border-color: var(--amber);
+}
+.pdf-btn.outline {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--hair-strong);
+}
+.pdf-btn.outline:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.pdf-btn svg {
+  width: 13px; height: 13px;
+  stroke-width: 1.6;
+}
+.header-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Layout */
+.layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 28px 22px 28px 28px;
+  border-right: 1px solid var(--hair);
+  overflow-y: auto;
+  background: var(--paper);
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--hair-strong); border-radius: 2px; }
+
+.brand-mark {
+  font-family: 'Geist', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.brand-mark span {
+  color: var(--amber);
+  padding: 0 2px;
+}
+.brand-sub {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--mute);
+  margin-bottom: 36px;
+}
+
+/* Site nav (rendered from manifest.json by _sidebar.js) */
+.sitenav { margin-bottom: 24px; }
+.sitenav-block { margin-bottom: 16px; }
+.sitenav-label {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--mute);
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--hair);
+}
+.sitenav-label .count {
+  font-weight: 500;
+  color: var(--mute-2);
+  margin-left: 4px;
+}
+.sitenav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.sitenav-list > li { margin-bottom: 3px; }
+.sitenav-list a {
+  display: block;
+  color: var(--ink-2);
+  text-decoration: none;
+  padding: 4px 8px;
+  border-left: 2px solid transparent;
+  transition: all 0.12s ease;
+}
+.sitenav-list a:hover { background: var(--paper-2); color: var(--ink); }
+.sitenav-list a.active {
+  background: var(--amber-soft);
+  color: var(--ink);
+  border-left-color: var(--amber);
+  font-weight: 500;
+}
+.sitenav-list .count {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 10px;
+  color: var(--mute-2);
+  margin-left: 4px;
+}
+.sitenav-list details { margin: 0; }
+.sitenav-list summary {
+  cursor: pointer;
+  padding: 4px 8px;
+  font-size: 12.5px;
+  color: var(--ink);
+  font-weight: 500;
+  list-style: none;
+  user-select: none;
+  border-left: 2px solid transparent;
+}
+.sitenav-list summary::-webkit-details-marker { display: none; }
+.sitenav-list summary::before {
+  content: '▸';
+  color: var(--mute-2);
+  font-size: 9px;
+  margin-right: 6px;
+  transition: transform 0.12s ease;
+  display: inline-block;
+}
+.sitenav-list details[open] > summary::before { transform: rotate(90deg); }
+.sitenav-list summary:hover { background: var(--paper-2); }
+.sitenav-list ul.sub {
+  list-style: none;
+  padding: 2px 0 4px 14px;
+  margin: 0;
+  border-left: 1px solid var(--hair);
+  margin-left: 12px;
+}
+.sitenav-list ul.sub a { font-size: 12.5px; padding: 3px 8px; }
+.day-item .day-date {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 11.5px;
+}
+.sitenav-list li.muted span {
+  display: block;
+  padding: 4px 8px;
+  color: var(--mute);
+  font-size: 12.5px;
+}
+.sitenav-list li.muted small { color: var(--mute-2); font-size: 10.5px; }
+
+#sitenavSearch {
+  width: 100%;
+  font-family: 'Geist', sans-serif;
+  font-size: 12.5px;
+  padding: 6px 8px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--hair-strong);
+  border-radius: 0;
+  outline: none;
+}
+#sitenavSearch:focus { border-color: var(--ink); }
+.search-results { margin-top: 8px; max-height: 280px; overflow-y: auto; }
+.search-hit {
+  display: block;
+  padding: 6px 8px;
+  margin-bottom: 4px;
+  text-decoration: none;
+  color: var(--ink-2);
+  border-left: 2px solid var(--hair);
+  background: var(--paper-2);
+  transition: all 0.1s ease;
+}
+.search-hit:hover { border-left-color: var(--amber); background: var(--paper-3); }
+.search-hit .hit-date {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 10.5px;
+  color: var(--mute);
+  margin-bottom: 2px;
+}
+.search-hit .hit-snippet { font-size: 12px; line-height: 1.35; color: var(--ink-2); }
+.search-empty { padding: 6px 8px; color: var(--mute); font-size: 12px; }
+.sitenav-error { padding: 8px; color: var(--red); font-size: 12px; }
+
+.toc-label {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--mute);
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.toc nav ul {
+  list-style: none;
+  margin: 0; padding: 0;
+}
+.toc > nav > ul > li {
+  margin-bottom: 1px;
+}
+
+.toc a {
+  display: block;
+  font-family: 'Geist', sans-serif;
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--ink-2);
+  text-decoration: none;
+  padding: 6px 8px 6px 10px;
+  border-left: 2px solid transparent;
+  border-bottom: none;
+  transition: all 0.12s ease;
+  line-height: 1.35;
+}
+.toc a:hover {
+  color: var(--ink);
+  background: var(--paper-2);
+}
+.toc a.active {
+  color: var(--ink);
+  border-left-color: var(--amber);
+  background: var(--amber-soft);
+  font-weight: 500;
+}
+
+/* Sub-list — collapsed by default, expand only under active parent */
+.toc > nav > ul > li > ul {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.28s ease, margin 0.28s ease;
+  margin: 0;
+  padding-left: 14px;
+  border-left: 1px solid var(--hair);
+  margin-left: 6px;
+}
+.toc > nav > ul > li.active > ul,
+.toc > nav > ul > li:hover > ul {
+  max-height: 800px;
+  margin-top: 2px;
+  margin-bottom: 8px;
+}
+.toc ul ul a {
+  font-size: 12px;
+  color: var(--mute);
+  padding: 4px 8px 4px 10px;
+  font-weight: 400;
+}
+.toc ul ul a:hover {
+  color: var(--ink-2);
+  background: transparent;
+}
+.toc ul ul a.active {
+  color: var(--ink);
+  background: transparent;
+  border-left-color: var(--amber);
+  font-weight: 500;
+}
+
+/* Main */
+.main-wrap {
+  padding-top: var(--header-h);
+}
+.main {
+  max-width: var(--content-w);
+  margin: 0 auto;
+  padding: 56px 40px 120px;
+}
+
+/* Typography */
+h1 {
+  font-family: 'Geist', sans-serif;
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0 0 24px;
+}
+h1 + p {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 11.5px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--mute);
+  line-height: 1.9;
+  margin-bottom: 8px;
+}
+h1 + p strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+h2 {
+  font-family: 'Geist', sans-serif;
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 72px 0 24px;
+  padding-top: 36px;
+  border-top: 1px solid var(--hair);
+  scroll-margin-top: 80px;
+}
+
+h3 {
+  font-family: 'Geist', sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 44px 0 14px;
+  scroll-margin-top: 80px;
+}
+
+h4 {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin: 28px 0 10px;
+}
+
+p {
+  margin-bottom: 18px;
+  color: var(--ink-2);
+}
+
+p > strong:first-child {
+  color: var(--ink);
+  font-family: 'Geist', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+em {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink);
+  font-size: 1.08em;
+}
+
+a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--amber);
+  transition: all 0.12s;
+  padding-bottom: 1px;
+}
+a:hover {
+  color: var(--amber);
+}
+
+/* Lists */
+ul, ol {
+  padding-left: 24px;
+  margin: 0 0 22px;
+}
+ul li, ol li {
+  margin-bottom: 8px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+ul li::marker {
+  color: var(--amber);
+}
+ol li::marker {
+  color: var(--amber);
+  font-family: 'Geist Mono', monospace;
+  font-weight: 500;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 28px 0 32px;
+  font-family: 'Geist', sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+  background: var(--paper);
+  border: 1px solid var(--hair-strong);
+}
+thead {
+  background: var(--paper-2);
+  border-bottom: 1.5px solid var(--ink);
+}
+th {
+  text-align: left;
+  padding: 11px 13px;
+  color: var(--ink);
+  font-family: 'Geist Mono', monospace;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 10.5px;
+  vertical-align: bottom;
+}
+td {
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+  color: var(--ink-2);
+}
+td strong { color: var(--ink); }
+td a {
+  border-bottom-color: var(--amber);
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--paper-2); }
+
+/* Code */
+code {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.88em;
+  background: var(--paper-2);
+  padding: 1px 6px;
+  border: 1px solid var(--hair);
+  color: var(--ink);
+}
+pre {
+  background: var(--paper-2);
+  border: 1px solid var(--hair);
+  border-left: 3px solid var(--amber);
+  padding: 18px 22px;
+  overflow-x: auto;
+  margin: 24px 0;
+  font-size: 12px;
+  line-height: 1.7;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+}
+pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--ink-2);
+  font-size: inherit;
+}
+
+/* Blockquote */
+blockquote {
+  border-left: 3px solid var(--amber);
+  padding: 4px 0 4px 18px;
+  margin: 22px 0;
+  color: var(--mute);
+}
+blockquote em {
+  color: var(--ink-2);
+}
+
+/* HR — restrained */
+hr {
+  border: none;
+  border-top: 1px solid var(--hair);
+  margin: 44px 0;
+  position: relative;
+}
+hr::before {
+  content: '✦';
+  position: absolute;
+  left: 50%;
+  top: -10px;
+  transform: translateX(-50%);
+  background: var(--paper);
+  color: var(--mute-2);
+  font-size: 12px;
+  padding: 0 12px;
+}
+
+/* Tighter spacing for first section */
+section.level1 > h1 {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+section.level2:first-of-type > h2 {
+  margin-top: 28px;
+  padding-top: 0;
+  border-top: none;
+}
+section.level2 > section.level3:first-of-type > h3 {
+  margin-top: 24px;
+}
+
+/* Mobile-only elements hidden on desktop */
+.mobile-toc-trigger,
+.mobile-toc-scrim,
+.sidebar-actions { display: none; }
+
+/* Responsive — tablet down */
+@media (max-width: 980px) {
+  /* Hide the desktop top bar entirely on mobile — let the content breathe */
+  .header { display: none; }
+  .main-wrap { padding-top: 0; }
+  .layout { grid-template-columns: 1fr; }
+
+  body { font-size: 17px; line-height: 1.7; -webkit-text-size-adjust: 100%; }
+  .main { padding: 36px 22px 110px; max-width: 100%; }
+
+  h1 { font-size: 36px; line-height: 1.08; }
+  h1 + p { font-size: 11px; line-height: 1.8; margin-bottom: 6px; }
+  h2 { font-size: 26px; margin-top: 56px; padding-top: 28px; }
+  h3 { font-size: 19px; margin-top: 40px; }
+
+  /* Sidebar morphs into bottom sheet */
+  .sidebar {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: auto;
+    max-height: 82vh;
+    border-right: none;
+    border-top: 2px solid var(--ink);
+    box-shadow: 0 -12px 44px rgba(26, 45, 92, 0.28);
+    transform: translateY(100%);
+    transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 10px 22px 32px;
+    z-index: 200;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sidebar.open { transform: translateY(0); }
+  .sidebar::before {
+    content: '';
+    display: block;
+    width: 44px;
+    height: 4px;
+    background: var(--hair-strong);
+    border-radius: 2px;
+    margin: 0 auto 14px;
+  }
+  .brand-mark { font-size: 18px; margin-bottom: 2px; }
+  .brand-sub { margin-bottom: 16px; font-size: 9.5px; }
+
+  /* PDF action shows inside the bottom sheet on mobile */
+  .sidebar-actions {
+    display: flex;
+    margin: 0 0 18px;
+    padding: 0 0 16px;
+    border-bottom: 1px solid var(--hair);
+  }
+  .sidebar-actions .pdf-btn {
+    display: inline-flex;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 12px 18px;
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    border-radius: 0;
+  }
+  .sidebar-actions .pdf-btn svg {
+    width: 14px;
+    height: 14px;
+    stroke-width: 1.6;
+  }
+
+  /* Floating contents trigger — bottom-right pill */
+  .mobile-toc-trigger {
+    display: inline-flex;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    left: auto;
+    transform: none;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 13px 20px;
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    z-index: 150;
+    box-shadow: 0 10px 32px rgba(26, 45, 92, 0.38), 0 2px 8px rgba(26, 45, 92, 0.18);
+    align-items: center;
+    gap: 8px;
+    border-radius: 100px;
+    transition: opacity 0.2s ease, transform 0.2s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .mobile-toc-trigger:active {
+    background: var(--amber);
+    color: var(--ink);
+  }
+  .mobile-toc-trigger svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    stroke-width: 1.6;
+  }
+  .mobile-toc-trigger.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
+  }
+
+  /* Scrim */
+  .mobile-toc-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(26, 45, 92, 0.48);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 180;
+    transition: opacity 0.32s ease;
+  }
+  .mobile-toc-scrim.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Horizontally-scrollable tables on small screens */
+  .main table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    font-size: 13.5px;
+  }
+  .main table tbody td,
+  .main table thead th {
+    min-width: 130px;
+    padding: 11px 12px;
+  }
+
+  /* Code blocks can scroll */
+  pre { font-size: 12px; padding: 14px 18px; }
+}
+
+@media (max-width: 540px) {
+  body { font-size: 16.5px; line-height: 1.68; }
+  h1 { font-size: 30px; line-height: 1.1; }
+  h1 + p { font-size: 10.5px; line-height: 1.7; }
+  h2 { font-size: 23px; margin-top: 46px; padding-top: 22px; }
+  h3 { font-size: 18px; margin-top: 34px; }
+  h4 { font-size: 10px; }
+  .main { padding: 28px 18px 110px; }
+  .main table { font-size: 12.5px; }
+  .main th, .main td { padding: 9px 10px; }
+  .main pre { font-size: 11.5px; padding: 12px 14px; }
+  ul, ol { padding-left: 22px; }
+
+  .mobile-toc-trigger {
+    padding: 11px 16px;
+    font-size: 10.5px;
+    bottom: 16px;
+    right: 16px;
+  }
+  .mobile-toc-trigger svg { width: 13px; height: 13px; }
+}
+
+/* Print → PDF */
+@media print {
+  @page {
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+  }
+  html { scroll-behavior: auto; }
+  body {
+    background: #FFFFFF;
+    color: #1A2D5C;
+    font-family: 'Geist', sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+  ::selection { background: transparent; }
+  .progress, .header, .sidebar { display: none !important; }
+  .layout { display: block; }
+  .main-wrap { padding-top: 0; }
+  .main {
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+  h1 {
+    font-size: 24pt;
+    color: #1A2D5C;
+    margin: 0 0 12pt;
+    page-break-after: avoid;
+  }
+  h1 + p {
+    font-size: 8pt;
+    color: #7A7466;
+    margin-bottom: 18pt;
+  }
+  h1 + p strong { color: #1A2D5C; }
+  h2 {
+    font-size: 16pt;
+    color: #1A2D5C;
+    margin: 22pt 0 10pt;
+    padding-top: 14pt;
+    page-break-before: always;
+    page-break-after: avoid;
+    border-top: 1px solid #D8D4CA;
+  }
+  section.level2:first-of-type > h2 {
+    page-break-before: avoid;
+  }
+  h3 {
+    font-size: 12pt;
+    color: #1A2D5C;
+    margin: 16pt 0 8pt;
+    page-break-after: avoid;
+  }
+  h4 {
+    font-size: 9pt;
+    color: #B8810C;
+    font-family: 'Geist Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 12pt 0 6pt;
+    page-break-after: avoid;
+  }
+  p {
+    margin-bottom: 9pt;
+    color: #4A4438;
+    orphans: 3;
+    widows: 3;
+  }
+  p > strong:first-child {
+    color: #1A2D5C;
+  }
+  strong { color: #1A2D5C; }
+  em { color: #1A2D5C; font-family: 'Instrument Serif', serif; }
+  a {
+    color: #1A2D5C;
+    border-bottom: 1px solid #F4A300;
+    text-decoration: none;
+  }
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 7.5pt;
+    color: #999;
+    font-family: 'Geist Mono', monospace;
+    word-break: break-all;
+    border-bottom: none;
+  }
+  a[href^="#"]::after { content: ""; }
+  table {
+    font-size: 8.5pt;
+    background: #FFF;
+    border: 1px solid #C8C0B0;
+    page-break-inside: avoid;
+    margin: 12pt 0;
+  }
+  thead {
+    background: #F4ECDA;
+    border-bottom: 1.5px solid #1A2D5C;
+  }
+  th {
+    color: #1A2D5C;
+    font-size: 8pt;
+    padding: 6pt 8pt;
+  }
+  td {
+    border-bottom: 1px solid #E0DCD0;
+    color: #4A4438;
+    padding: 6pt 8pt;
+  }
+  tbody tr:hover { background: none; }
+  td strong { color: #1A2D5C; }
+  code {
+    background: #F4ECDA;
+    color: #1A2D5C;
+    border: 1px solid #D8D0BC;
+    font-size: 0.88em;
+  }
+  pre {
+    background: #FAF6EC;
+    border: 1px solid #D8D0BC;
+    border-left: 2pt solid #F4A300;
+    padding: 9pt 11pt;
+    font-size: 8pt;
+    page-break-inside: avoid;
+    margin: 9pt 0;
+  }
+  pre code { color: #4A4438; }
+  ul li, ol li { margin-bottom: 4pt; color: #4A4438; }
+  ul li::marker, ol li::marker { color: #F4A300; }
+  hr {
+    border-top: 1px solid #D8D4CA;
+    margin: 14pt 0;
+  }
+  hr::before {
+    background: #FFF;
+    color: #999;
+  }
+  blockquote {
+    border-left: 2pt solid #F4A300;
+    color: #7A7466;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+
+<div class="header">
+  <div class="header-meta"><b>HU<i>·</i>PA</b> &nbsp; Physical AI Daily</div>
+  <div class="header-nav">
+    <a class="pdf-btn" href="index.html" title="Latest brief">Latest brief</a>
+    <a class="pdf-btn outline" href="papers.html" title="Open Papers DB">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M2.5 3.5h11v9h-11z"/><path d="M2.5 6.5h11M5.5 3.5v9M10 3.5v9"/></svg>
+      Papers DB
+    </a>
+    <button class="pdf-btn outline" onclick="window.print()" title="Save as PDF via browser print dialog">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M4 1.5h6L13.5 5v9.5h-9.5z"/><path d="M9.5 1.5V5h4"/><path d="M5.5 8.5h5M5.5 11h5"/></svg>
+      Export PDF
+    </button>
+  </div>
+</div>
+
+<button class="mobile-toc-trigger" id="mobileTocTrigger" aria-label="Open contents menu">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke-linecap="round"/></svg>
+  Contents
+</button>
+<div class="mobile-toc-scrim" id="mobileTocScrim" aria-hidden="true"></div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div id="sitenav" class="sitenav"></div>
+
+    <div class="toc">
+      <div class="toc-label">On this page</div>
+      <nav><ul id="tocList"></ul></nav>
+    </div>
+  </aside>
+
+  <div class="main-wrap">
+  <main class="main">
+<section id="wednesday-december-9-2026" class="level2">
+<h2>Wednesday, December 9, 2026</h2>
+<section id="tldr" class="level3">
+<h3>TL;DR</h3>
+<ul>
+<li><strong>New partner route:</strong> DataClue seeks stereo egocentric
+collection businesses, with country-specific accepted-hour quotes and a
+disclosed 25% commission. Work allocation remains unverified. <a
+href="https://dataclue.app/vendor-onboarding">Official intake</a></li>
+<li><strong>December 7:</strong> AMD says it acquired Robotec.ai, adding
+simulation and hardware-in-the-loop testing. Financial terms were not
+disclosed. <a
+href="https://newsroom.amd.com/news/amd-deal-advances-physical-ai-robotics-simulation/">AMD</a></li>
+<li><strong>Data efficiency and auditability:</strong> Spirit v1.8
+reports better learning from mixed UMI/robot data; FACET keeps filtering
+and annotations aligned to unchanged source recordings. <a
+href="https://www.spirit-ai.com/research/spirit-v1-8">Spirit, December
+2</a> · <a href="https://arxiv.org/abs/2612.08839">FACET, December
+5</a></li>
+</ul>
+<p><em>Completed December 9 IST after interrupted December 2–8 research.
+Last published edition: December 1. No intermediate daily files are
+fabricated. Developments below retain original dates; older material is
+catch-up. The completed <a href="../monthly/2026-11.html">November
+recap</a>, with 20 inputs and 10 missing days, is preserved.</em></p>
+</section>
+<section id="data-collection-opportunities" class="level3">
+<h3>Data collection opportunities</h3>
+<p><strong>Checked December 9</strong>, with December 6 evidence
+retained where a source could not be refreshed. These are qualification
+leads, not awarded work. Unless specified, numeric QA, hardware model,
+total allocation, offered rate, settlement, exclusivity and deadline are
+<strong>Not disclosed</strong>.</p>
+<p><strong>DataClue · newly discovered explicit collection-partner
+intake.</strong> Undated page, checked December 9. Seeks real workplace
+tasks captured with head-mounted stereo, ideally wrist cameras, written
+participant consent and site approval. Applicants specify countries,
+weekly <strong>accepted hours</strong>, rigs and all-inclusive
+<strong>USD per accepted hour</strong> quotes; annotation pricing is
+optional. It says calibrated rigs can be shipped if needed. Country
+eligibility, allocated volume, numeric QC thresholds, hardware charges,
+offered rates and deadline: <strong>Not disclosed</strong>. The form’s
+example prices and capacity are placeholders, not an offer. Route: <a
+href="https://dataclue.app/vendor-onboarding">official onboarding</a> or
+contact@dataclue.app.</p>
+<p><a href="https://dataclue.app/supplier-terms">Supplier terms, version
+November 5</a> state <strong>25% commission</strong>, supplier retains
+75%, bank payment within <strong>15 business days after buyer
+payment</strong>, and possible refund deductions. Listing is
+non-exclusive, but introduced buyers carry a <strong>24-month
+non-circumvention obligation</strong>. Project scope, price, schedule
+and QC are agreed before work. No funded pilot or payment reliability is
+independently verified; no form was submitted.</p>
+<p><strong>Egocentric.video · recovered partner route, not a disclosed
+commission.</strong> The accessible Chinese-language platform invites
+regional operators to organize collection teams, equipment, on-site QA
+and batch delivery. Collection uses phones or professional devices;
+owned or rented equipment is mentioned. Geography/India eligibility,
+volume, rates/payment unit, numeric QA, device model, rights and
+deadline are <strong>Not disclosed</strong>. Homepage workflow
+illustrations do not constitute a buyer specification. <a
+href="https://egocentric.video/">Public programme</a> links a
+partnership application; the application could not be verified in the
+web tool. Undated; checked December 9.</p>
+<p><strong>BARG: explicit vendor requests, newly discovered within an
+existing company record.</strong> Exact publication dates unknown;
+displayed ages below. Business route for all:
+<strong>mokshith.b@bargtechnologies.in</strong>. <a
+href="https://in.linkedin.com/company/barg-info-solutions-pvt-ltd">Originals</a></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Programme</th>
+<th>Published scope and requirements</th>
+<th>Freshness / terms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Household ego inventory</td>
+<td>Approximately <strong>50,000 hours</strong>, worldwide; existing
+mono/stereo recordings with documented hand poses and metadata; partial
+lots accepted.</td>
+<td>1 w; licensing/quote requested.</td>
+</tr>
+<tr>
+<td>UMI / robot teleoperation inventory</td>
+<td><strong>10,000 hours each</strong>; physical hardware,
+camera/state/action streams, metadata; teleop additionally synchronized
+wrist views and joint velocity/torque. Ownership documentation
+required.</td>
+<td>5 d; geography and offered payment unit undisclosed.</td>
+</tr>
+<tr>
+<td>Third-person video</td>
+<td>India/Philippines/LATAM; existing or custom human activities;
+external cameras, minimum 480p, 24/30 fps+, MP4/MOV; consent/licensing
+and manifest.</td>
+<td>6 d; requests quote <strong>per approved hour</strong>; no offered
+price.</td>
+</tr>
+</tbody>
+</table>
+<p>No dated urgent cutoff or funded allocation is established by these
+posts.</p>
+<p><strong>Adjacent contributor specifications, not agency
+contracts:</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Programme / status</th>
+<th>Task and eligibility</th>
+<th>Payment, dates and route</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DataForce Encore Atlanta · newly observed individual
+study</strong></td>
+<td>Guided movement/facial-expression recordings in controlled lighting,
+up to 90 minutes onsite. Fluent English; adults 18+, children 13–17
+currently sought; ages 7–12 full. Guardian consent and supervision
+required.</td>
+<td>Adult alone <strong>$100/session</strong>; paired adult/child
+participation requires separate visits: adult $120, child $150 paid to
+adult. PayPal/check 10–15 business days, wire 14–17, gift card 7–10
+after completion; WorkMarket own terms. Undated, cutoff/total
+quota/technical QA undisclosed. <a
+href="https://dataforcecommunity.transperfect.com/study/encore-onsite-video-collection-united-states-at">Official
+specification</a>; business eligibility questions:
+DataForce.Sourcing@transperfect.com.</td>
+</tr>
+<tr>
+<td><strong>OneForma multilingual audio captions · individual
+annotation</strong></td>
+<td>China-based, professional Portuguese/Malay/Indonesian; correct
+pre-annotations, dialogue, speaker characteristics, tone/emotion and
+vocal events; four hours/day.</td>
+<td>USD/hour, numeric rate undisclosed; page says twice-monthly payment.
+Undated, volume/deadline/hardware undisclosed. Language selector also
+lists French/Spanish/German, inconsistent with body: confirm
+eligibility. <a
+href="https://www.oneforma.com/projects/multilingual-audio-caption-annotator/">Official
+project</a>. No managed-team permission established.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Procurement signal, not supplier intake:</strong> the FOFO
+agreement below names a buyer and contracted supplier but offers no
+external collector application route. Its contract ceiling is not an
+available subcontracting budget.</p>
+<p><strong>Changed marketplace presentation:</strong> Kinetic now
+separates <strong>2,015 uploaded hours</strong>, <strong>1,015 verified
+hours</strong>, and <strong>886,783 hours available on request</strong>.
+These are platform/seller claims, not purchases or committed collection
+volume. It describes file checks and an A+–F grade, with a
+five-business-day buyer review period and refund for an upheld mismatch.
+Suppliers set price, licence and exclusivity; listed prices are asking
+prices. Exact change date and new commissioned budgets are undisclosed.
+<a href="https://kineticblocks.com/">Current marketplace</a>.</p>
+<p><strong>Weekly enduring review recovered December 6; daily change
+check December 9; next full review December 13.</strong> DeepReach,
+Praxis, Defined.ai, Avala, Toloka, Encord, Kuinbee, OneForma
+agency/projects, DataForce, Kinetic, Robotics Center, Humyn and Preload
+were rechecked alongside the extended registry. No new allocated agency
+scope was verified. OneForma’s published agency-country list still does
+not establish India eligibility. Kinetic’s nonbinding interest cards and
+seller inventory remain separate from funded orders. Initial 30-day
+discovery remains completed September 24. No outreach, applications,
+samples, registrations or commitments.</p>
+</section>
+<section id="data-collection" class="level3">
+<h3>Data collection</h3>
+<p><strong>December 1 catch-up: Youlife moves its workforce network into
+data supply.</strong> The company reports initial pilots in Ji’an and
+Jiangmen. Lanyu Xingtu covers China; Singapore-headquartered Cyanharvest
+plans to target Southeast Asian manufacturing clusters. Its scope
+includes physical skills, ego movement, pose, annotation and evaluation.
+The proposed 100-city network is a target, not an operating data
+footprint. This is new supplier competition and possible ecosystem
+development; no external collection commission is offered. <a
+href="https://ir.youlife.cn/2026-12-01-Youlife-Launches-Embodied-AI-Data-Business-with-Initial-Pilots-in-China-and-Southeast-Asia-Expansion-Strategy">Company
+release</a></p>
+<p><strong>November 30–December 2 research catch-up:</strong> SwapBot
+captures through sensorized everyday tools; EXOperation records directly
+in robot joint coordinates; WARM-T preserves whole-arm articulation.
+These change what an accepted demonstration contains. A video-only
+inventory cannot be assumed to satisfy action, torque or tactile
+requirements. <a href="https://arxiv.org/abs/2612.00125">SwapBot</a> ·
+<a href="https://arxiv.org/abs/2612.02910">EXOperation</a> · <a
+href="https://arxiv.org/abs/2612.03667">WARM-T</a></p>
+</section>
+<section id="data-annotation-validation" class="level3">
+<h3>Data annotation &amp; validation</h3>
+<p><strong>December 5 catch-up: FACET separates source data from derived
+training views.</strong> Filtering and multimodal annotation run as
+independently configured pipelines, anchored to original coordinates.
+Its reported 16.8× filtering speedup excludes preparation, queueing and
+uploads; the RoboTwin policy experiment uses one seed. This is useful
+evidence for reusable QA artifacts, not a universal
+production-throughput guarantee. <a
+href="https://arxiv.org/abs/2612.08839">Original paper</a></p>
+<p><strong>December 1–2:</strong> Track-It integrates phone
+synchronization, labels and face masking, with human auditing needed
+beyond automatic detection. ReViSE converts failed rollouts into
+corrective visual supervision. DexFaith separates faithful replay from
+mere executability; SimSure repairs assets against interaction tests.
+The practical implication is to price and validate synchronization,
+action correspondence, failure labels and privacy review explicitly. <a
+href="https://arxiv.org/abs/2612.02810">Track-It</a> · <a
+href="https://arxiv.org/abs/2612.01887">ReViSE</a> · <a
+href="https://arxiv.org/abs/2612.01407">DexFaith</a></p>
+<p>Provider checks included Scale/Labs, Mercor, Surge, Labelbox,
+Snorkel, Sama, iMerit, Invisible and Centific. Scale’s December 1–2
+agent benchmarks and Labelbox’s December 2 agent-workspace article are
+adjacent enterprise-AI developments; no new robotics collection mandate
+was verified from them. Search coverage remains selective. <a
+href="https://labs.scale.com/blog">Scale index</a> · <a
+href="https://labelbox.com/blog/">Labelbox index</a></p>
+</section>
+<section id="embedded-ai-systems" class="level3">
+<h3>Embedded AI systems</h3>
+<p><strong>December 7: AMD acquires Robotec.ai.</strong> The completed
+acquisition adds a stack spanning digital twins, physics simulation and
+hardware-in-the-loop testing. AMD frames it as a way to evaluate compute
+placement, responsiveness and power before hardware design decisions. No
+purchase price or measured customer speedup is disclosed. <a
+href="https://newsroom.amd.com/news/amd-deal-advances-physical-ai-robotics-simulation/">Official
+announcement</a></p>
+<p><strong>December 4 catch-up: Ash compresses π0.5 for edge
+inference.</strong> Multiverse reports 1.51B/1.46B-parameter variants
+and 230/221 ms per action-chunk decision on an 8 GB Jetson Orin Nano
+Super. Task-success scores are simulated benchmarks; checkpoints were
+selected using benchmark evaluations. Gains also include additional
+training, not compression alone. The article states revenue-dependent
+licensing terms. <a
+href="https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model">Developer
+writeup</a></p>
+<p><strong>December 3:</strong> Qualcomm previews 30 NeurIPS papers and
+on-device demonstrations, including adaptation of a robot dog to a
+damaged leg. These are research/demo claims for the December 6–12
+conference, not evidence of a shipped general-purpose robot product. <a
+href="https://www.qualcomm.com/news/onq/2026/12/qualcomm-ai-research-neurips-2026">Official
+preview</a></p>
+<p><strong>December 1–2 research:</strong> cloud-assisted VLA control
+compresses remote guidance into latent tokens but evaluates
+communication delay in simulation. AeroVLA+ reports 1.17 Hz Q8 inference
+on Jetson Orin NX with preliminary physical trials. WorldClave tests
+device-aware isolation with ROS 2 on FPGA/QEMU. Latency, deployment
+validation and data isolation are separate requirements. <a
+href="https://arxiv.org/abs/2612.00984">Cloud control</a> · <a
+href="https://arxiv.org/abs/2612.03001">AeroVLA+</a> · <a
+href="https://arxiv.org/abs/2612.00754">WorldClave</a></p>
+</section>
+<section id="robotics-humanoids" class="level3">
+<h3>Robotics &amp; humanoids</h3>
+<p><strong>December 1 catch-up: production recovery becomes a release
+test.</strong> Sunrise’s investor release says its dual-arm cells have
+run in customer production for 18 months; failures become tests for
+subsequent software releases. The company reports more than 1,000
+parts/day for a cell, not an independently audited fleet average. <a
+href="https://www.heliad.com/highlights/sunrise-robotics-raises-40-million-series-a-led-by-atomico-to-put-intelligent-robots-to-work-on-factory-floors-across-europe">Original
+investor release</a></p>
+<p><strong>December 1–2 research:</strong> LocoMan separates 42.37 hours
+of captured motion from rendered scene variation. ReEnact creates
+physically checked synthetic demonstrations from video-derived task
+descriptions. RobotZero and SomaWAM study contact/body representations
+in world models. These are different routes to supervision, with
+different grounds for claiming fidelity. <a
+href="https://arxiv.org/abs/2612.01678">LocoMan</a> · <a
+href="https://arxiv.org/abs/2612.01632">ReEnact</a> · <a
+href="https://arxiv.org/abs/2612.03019">RobotZero</a> · <a
+href="https://arxiv.org/abs/2612.04358">SomaWAM</a></p>
+</section>
+<section id="india-sea-spotlight" class="level3">
+<h3>India &amp; SEA spotlight</h3>
+<p><strong>December 4: Singapore supplier, Hong Kong construction
+buyer.</strong> FOFO says HF Helios AI contracted with Advance JV Group
+for construction demonstrations, RGB/RGB-D/LiDAR labels, synchronized
+interaction signals and trajectories. It states
+collection/storage/delivery will occur outside mainland China. Phase 1
+batches are due in December, with payment by January 15, 2027 subject to
+acceptance; the additional $2 M requires accepted follow-on orders.
+Hours, capture locations, equipment and per-unit prices are undisclosed.
+This is a company-reported contract, not confirmed revenue or an open
+vendor tender. <a
+href="https://www.stocktitan.net/news/FOFO/fofo-enters-embodied-ai-and-robotics-market-with-up-to-us-3-0-0bzcmlsqt0o4.html">Release</a></p>
+<p><strong>India, December 2–4:</strong> ROSCon India at IISc Bengaluru
+listed Intel, ARTPARK, Arduino and NVIDIA workshops. The event has now
+ended; its agenda is ecosystem evidence, not a collection award or a
+currently open deadline. <a href="https://rosconindia.in/">Official
+agenda</a></p>
+</section>
+<section id="china-spotlight" class="level3">
+<h3>China spotlight</h3>
+<p><strong>December 2 catch-up: Spirit v1.8 prioritizes the value of
+each collected hour.</strong> The developer mixes UMI and
+cross-embodiment robot data; its 500-hour model has lower
+action-prediction error than v1.5 trained on 5,000 hours. The reported
+40.4% Moz1 zero-shot result is distinct from household tasks fine-tuned
+with 100 demonstrations each. These are developer evaluations, not proof
+that every buyer can cut collection budgets tenfold. Weights and
+supporting resources are linked in the <a
+href="https://www.spirit-ai.com/research/spirit-v1-8">original
+release</a>, dated December 2 despite December 8 press coverage.</p>
+<p><strong>December 2 notice:</strong> MIIT is consulting on initiating
+nine mandatory national-standard projects for humanoids, beginning with
+electrical safety. This is project planning, not nine enacted standards.
+The notice body gives <strong>December 3–9</strong>, while indexed page
+metadata showed December 8; confirm the cutoff before any submission. No
+action is taken here. <a
+href="https://www.miit.gov.cn/gzcy/yjzj/art/2026/art_b95b47544ef24b11b47977ffdcab883f.html">Original
+notice</a></p>
+<p><em>The November 30 robot export-control announcement was covered in
+the <a href="2026-12-01.html">December 1 edition</a>; it is not counted
+again as new news.</em></p>
+</section>
+<section id="twitter-x-signal" class="level3">
+<h3>Twitter / X signal</h3>
+<p>Native Chrome recovered December 9, but the dated twelve-handle
+Latest query stayed loading. Dated public searches across DrJimFan,
+tonyzzhao, physical_int, adcock_brett, svlevine, chelseabfinn, pabbeel,
+kkitani, JitendraMalikCV, Figure_robot, 1x_tech and ericjang11 recovered
+no usable additional original. <strong>No full timeline sweep or X-only
+claim is asserted.</strong></p>
+<p><strong>Source gaps:</strong> Parallel failed for insufficient credit
+during this interrupted run; public web and original pages supplied the
+research. Four Reddit newest feeds returned 403; targeted community and
+site-wide queries provided partial discovery. A December 2
+vendor-recommendation question and December 3 industrial-access
+discussion had no funded collection brief and were not promoted to
+commissions. Public LinkedIn access was uneven, though the BARG
+originals were readable. YC’s general index and Opendatabay were thin;
+HN did not establish a new buyer. PI returned 429; egocentric.video
+recovered December 9, while its application remained unresolved. FOFO’s
+release was read December 6, but its December 9 refresh returned 403.
+Institutional, regional and late-week arXiv coverage is incomplete; the
+29-paper selection includes checked originals from November 11–December
+5. The four new-submission lists were accessible December 9, with cs.RO
+displaying December 8; the large later batch was only selectively
+reviewed. Browser access recovered for publication checks; structural
+and visual results are recorded separately.</p>
+</section>
+<section id="research-papers-worth-a-look" class="level3">
+<h3>Research papers worth a look</h3>
+<p>Original submission dates below, including older catch-up;
+author-reported results, not independent replications. Revised papers
+retain their original submission dates. Code/data access and licensing
+were not exhaustively audited.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Original submission</th>
+<th>What matters and evidence limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-05 · <a href="https://arxiv.org/abs/2612.08839">FACET: An
+Efficient Toolkit for Robotics Dataset Filtering and Multimodal
+Annotation</a></td>
+<td>Independent filtering and annotation pipelines retain original
+source alignment. Ten filters and ten annotation products; timing
+excludes preprocessing/queue/upload, and policy evidence is
+single-seed.</td>
+</tr>
+<tr>
+<td>2026-11-30 · <a href="https://arxiv.org/abs/2612.00125">SwapBot In
+The Wild: Learning Complex Robot Manipulation with Sensorized
+Tool-Centric End-Effectors</a></td>
+<td>Sensorized interchangeable tools collect images, motion and touch.
+Tactile-as-Action predicts contact alongside pose; reported gains
+concern the tested contact-rich tasks, not arbitrary tool transfer.</td>
+</tr>
+<tr>
+<td>2026-11-30 · <a href="https://arxiv.org/abs/2612.00146">ARISE:
+Augmented-Reality Intervention with Action Preview and Spatial Editing
+for Robot Policy Adaptation</a></td>
+<td>ARISE previews and edits predicted action chunks before execution.
+Corrected trajectories support fine-tuning or residual adaptation;
+evidence comes from three real-robot tasks.</td>
+</tr>
+<tr>
+<td>2026-11-30 · <a
+href="https://arxiv.org/abs/2612.00389">iCub-LeRobot: A VR Teleoperation
+Framework for Scalable VLA Dataset Generation</a></td>
+<td>VR teleoperation connects iCub data to LeRobot, including gaze and
+touch. Validation is a single-arm MuJoCo proof of concept; real-hardware
+and bimanual support remain architectural aims.</td>
+</tr>
+<tr>
+<td>2026-12-01 · <a
+href="https://arxiv.org/abs/2612.00957">RoboSimReady: Can Coding Agents
+Construct Simulation from Real Observation for Robot
+Interaction?</a></td>
+<td>RoboSimReady separates visual fidelity from loading, contact
+stability and robot interaction. Six coding agents top out at 43/100
+composite score; visually plausible reconstruction is insufficient.</td>
+</tr>
+<tr>
+<td>2026-12-01 · <a
+href="https://arxiv.org/abs/2612.00984">Resource-Efficient
+Cloud-Assisted VLA Robot Manipulation Robust Against Communication
+Delay</a></td>
+<td>A remote VLM sends latent tokens to a small onboard VLA. LIBERO-Long
+results use emulated communication delay; they do not establish real
+wireless-fleet performance.</td>
+</tr>
+<tr>
+<td>2026-12-01 · <a href="https://arxiv.org/abs/2612.01057">3D
+Manipulation Sketches Make Robot Data Generation Controllable</a></td>
+<td>Editable 3D sketches guide video synthesis and metric action
+recovery. Synthetic layout diversity improves five physical tasks;
+generated demonstrations remain distinct from measured human data.</td>
+</tr>
+<tr>
+<td>2026-12-01 · <a href="https://arxiv.org/abs/2612.01407">DexFaith:
+Faithful Dexterous Replay from Monocular Videos via Metric Anchoring and
+Replay Verification</a></td>
+<td>DexFaith evaluates executable and faithful replay separately. Metric
+scale errors can preserve simulated success while corrupting
+correspondence to the original human interaction.</td>
+</tr>
+<tr>
+<td>2026-12-01 · <a href="https://arxiv.org/abs/2612.01632">Re-enact,
+Don’t Reconstruct: Compiling Human Videos into Physically Grounded
+Humanoid Data</a></td>
+<td>ReEnact compiles video-derived task specifications into verified
+simulated humanoid motion and aligned rendered labels. It re-enacts task
+semantics rather than recovering measured human trajectories.</td>
+</tr>
+<tr>
+<td>2026-12-01 · <a href="https://arxiv.org/abs/2612.01678">LocoMan: A
+Large-Scale Dataset and Benchmark for Whole-Body Humanoid
+Loco-Manipulation</a></td>
+<td>LocoMan reports 14,510 human demonstration trajectories, 42.37
+motion hours and 121 tasks. Hybrid rendering augments observations;
+rendered scene diversity is separate from collected motion hours.</td>
+</tr>
+<tr>
+<td>2026-12-01 · <a href="https://arxiv.org/abs/2612.00754">WorldClave:
+Extending Enclave Boundaries to Devices for Trusted Robotic
+Workloads</a></td>
+<td>WorldClave extends RISC-V isolation to robotic devices and ROS 2
+nodes. FPGA/QEMU validation addresses compromised-host/device access;
+this is research, not a certified commercial safety product.</td>
+</tr>
+<tr>
+<td>2026-12-01 · <a href="https://arxiv.org/abs/2612.00917">Can VLMs
+Reason When to Stop for Human Safety?</a></td>
+<td>VESPER uses 458 matched safe/dangerous videos to test stopping
+decisions before harm. Its 20-model evaluation targets anticipation and
+human-safety priority rather than retrospective hazard recognition.</td>
+</tr>
+<tr>
+<td>2026-12-01 · <a href="https://arxiv.org/abs/2612.01887">ReViSE: From
+Expert Intervention to Corrective Visual Supervision for Iterative
+Policy Improvement</a></td>
+<td>ReViSE diagnoses failed rollouts and adds corrective visual-language
+supervision alongside action data. Real retail and simulator gains
+suggest failures need structured labels, not automatic deletion.</td>
+</tr>
+<tr>
+<td>2026-12-01 · <a href="https://arxiv.org/abs/2612.01173">RePin:
+Benchmarking Interaction-Grounded Object Memory in Egocentric
+Video</a></td>
+<td>RePin tests object identity, updated location and direction on
+HD-EPIC. Human-reviewed references expose persistent old-location
+errors; per-question accuracy alone misses joint memory failure.</td>
+</tr>
+<tr>
+<td>2026-12-01 · <a href="https://arxiv.org/abs/2612.01461">EgoSOS:
+Benchmarking Streaming Off-Screen Sound Understanding for Proactive
+Egocentric Assistants</a></td>
+<td>EgoSOS separates off-screen sound perception from decisions to alert
+using human-verified ego clips. Audio identity, visibility and timing
+annotations make different error sources measurable.</td>
+</tr>
+<tr>
+<td>2026-12-01 · <a
+href="https://arxiv.org/abs/2612.01530">ContextWorld: Benchmarking
+In-Context Dynamics Adaptation in Latent World Models</a></td>
+<td>ContextWorld changes interaction history while holding current
+observations and future actions fixed. Lower prediction loss need not
+mean a model adapts to changing dynamics.</td>
+</tr>
+<tr>
+<td>2026-11-28 · <a href="https://arxiv.org/abs/2611.38676">Success
+Rates Are Not Model Properties: Controlled Diagnostics for VLA
+Evaluation</a></td>
+<td>Controlled diagnostics show initial states, delivered instructions
+and action execution horizon can materially change VLA success with
+model weights fixed. Report evaluation configuration alongside
+scores.</td>
+</tr>
+<tr>
+<td>2026-11-30 · <a href="https://arxiv.org/abs/2611.41455">Zetta-RSR:
+Scaling VLA Post-Training with Interface-Guided Real-Sim-Real Data
+Collection</a></td>
+<td>Zetta-RSR alternates simulation-guided assistance and verified real
+corrective trajectories. Reported human-effort savings are specific to
+the ARX Lift experiments and comparison protocol.</td>
+</tr>
+<tr>
+<td>2026-11-11 · <a href="https://arxiv.org/abs/2612.02474">LeBox: A
+Self-Resetting, Self-Scoring Task Board for Low-Cost Real-World
+Evaluation of Robot Manipulation Policies</a></td>
+<td>LeBox proposes servo-actuated tiles that reset and score SO-101
+tasks. This is a design paper; do not treat proposed unattended
+evaluation hardware as a validated production system.</td>
+</tr>
+<tr>
+<td>2026-12-01 · <a href="https://arxiv.org/abs/2612.02910">EXOperation:
+Teaching a Dexterous Robot Hand from Within</a></td>
+<td>EXOperation records robot joint coordinates while a person
+physically guides the wearable hand/arm. Under-$1,300 is the stated hand
+cost; comparisons involve different operators and limited tasks.</td>
+</tr>
+<tr>
+<td>2026-12-02 · <a href="https://arxiv.org/abs/2612.03001">AeroVLA+: A
+Minimalist End-to-End Vision-Language-Action Framework for UAV
+Navigation with Onboard Deployment</a></td>
+<td>AeroVLA+ reports Q8 onboard inference at 1.17 Hz on Jetson Orin NX.
+Physical trials are preliminary sim-to-real evidence; inference
+frequency is not end-to-end control-loop latency.</td>
+</tr>
+<tr>
+<td>2026-12-02 · <a href="https://arxiv.org/abs/2612.03019">RobotZero:
+Learning Embodiment-Agnostic Action-Contact World Modeling from Human
+Videos</a></td>
+<td>RobotZero post-trains on human ego interactions with shared
+action/contact representations for cross-embodiment prediction.
+Predicted consequences and contact are not measured robot action
+labels.</td>
+</tr>
+<tr>
+<td>2026-12-02 · <a href="https://arxiv.org/abs/2612.03165">DexUnison: A
+Benchmark and Automated Data Engine for Dexterous Manipulation</a></td>
+<td>DexUnison pairs 100 simulated dexterous tasks with evaluators and
+demonstrations. DexFactory automates generation; simulated coverage is
+not evidence of 100 real deployment tasks.</td>
+</tr>
+<tr>
+<td>2026-12-02 · <a
+href="https://arxiv.org/abs/2612.03552">Real-to-Sim-to-Real Apple
+Picking: Targeted Domain Randomization via System
+Identification</a></td>
+<td>Apple-picking system identification narrows randomization using a
+physical tree proxy. Transfer is demonstrated on that proxy, with
+seasonal orchard generalization still unestablished.</td>
+</tr>
+<tr>
+<td>2026-12-02 · <a href="https://arxiv.org/abs/2612.03667">WARM-T: A
+Whole Arm Teleoperation Framework for Dexterous Manipulation and Robot
+Learning</a></td>
+<td>WARM-T captures whole-arm articulation including null-space motion
+across robot arms. Its compliant teleoperation supports demonstration
+learning beyond end-effector pose alone.</td>
+</tr>
+<tr>
+<td>2026-12-02 · <a href="https://arxiv.org/abs/2612.03747">What Matters
+for Sim-to-Real Locomotion on Your Newly Built Humanoid</a></td>
+<td>Asimov 1 study matches firmware, actuator and simulator interfaces.
+One policy transfers to three assembled units; evidence supports careful
+interface modeling rather than unlimited randomization.</td>
+</tr>
+<tr>
+<td>2026-12-02 · <a href="https://arxiv.org/abs/2612.04156">SimSure:
+Towards Behavior Guarantees for Interactive 3D Assets</a></td>
+<td>SimSure tests and repairs interactive 3D assets. Authors report 36%
+passing initially and 80% after refinement across 145K assets, plus a
+100K verified-asset release; guarantees are test-specific.</td>
+</tr>
+<tr>
+<td>2026-12-01 · <a href="https://arxiv.org/abs/2612.02810">Track-It: An
+Open-Source Toolkit for Synchronized Multimodal Data Collection,
+Annotation, and Face Anonymization</a></td>
+<td>Track-It combines phone sensing, time-offset synchronization,
+validation, labels and face masking. Automatic masking required human
+auditing; its limited validation set does not establish universal
+anonymization.</td>
+</tr>
+<tr>
+<td>2026-12-02 · <a href="https://arxiv.org/abs/2612.04358">SomaWAM:
+Learning How the Body Meets the World</a></td>
+<td>SomaWAM adds whole-body skeletal, torque and relation
+representations to video-action prediction. Real G1 evidence reports
+progress scores across six tasks, distinct from simulated task
+success.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="money-moves" class="level3">
+<h3>Money &amp; moves</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Original date</th>
+<th>Development</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>December 1</td>
+<td><strong>TerraFirma $290 M Series B</strong>, led by Felicis at $2.9
+B valuation. <a
+href="https://www.businesswire.com/news/home/20261201217174/en/">Company
+release</a></td>
+<td>Company reports 80 machines and 16+ projects; one pilot supervises
+3–4 machines. More than $90 M 2026 revenue is a forecast. Customers buy
+earthworks services; no outside data intake disclosed.</td>
+</tr>
+<tr>
+<td>December 1</td>
+<td><strong>Sunrise $40 M Series A</strong>, Atomico-led. <a
+href="https://www.heliad.com/highlights/sunrise-robotics-raises-40-million-series-a-led-by-atomico-to-put-intelligent-robots-to-work-on-factory-floors-across-europe">Investor
+release</a></td>
+<td>Combination of equity and debt, split undisclosed. Do not count all
+$40 M as equity.</td>
+</tr>
+<tr>
+<td>December 1</td>
+<td><strong>Amazon Discovery Labs commits up to $100 M</strong>, using
+Lila Sciences robotic labs. <a
+href="https://www.aboutamazon.com/news/aws/amazon-discovery-labs-ai-robotics-materials-research">Amazon</a></td>
+<td>Research-programme commitment, not a disclosed equity round. Initial
+focus includes cooling, fuels, packaging and quantum materials; external
+AWS availability planned H2 2027.</td>
+</tr>
+<tr>
+<td>December 3</td>
+<td><strong>SEK 425 M for the Robotics Institute of Sweden</strong>,
+2027–2031. <a
+href="https://www.algoryx.se/sweden-commits-e38-million-to-research-on-physical-ai-and-robotics/">Participant
+announcement</a></td>
+<td>Eight-university public research cluster; about €38 M as stated by
+the source. Additional innovation funding is a possibility, not included
+committed capital.</td>
+</tr>
+<tr>
+<td>December 4</td>
+<td><strong>FOFO / Advance JV data agreement:</strong> $1 M firm Phase
+1, up to $3 M total. <a
+href="https://www.stocktitan.net/news/FOFO/fofo-enters-embodied-ai-and-robotics-market-with-up-to-us-3-0-0bzcmlsqt0o4.html">Company
+release</a></td>
+<td>Supply contract with acceptance/payment conditions; separate from
+the December 3 nonbinding MoU. Not startup funding.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+  </main>
+  </div>
+</div>
+
+<script>
+// Load sidebar JS with depth-aware path
+(function(){
+  var depth = /\/(days|monthly)\//.test(location.pathname) ? '../' : './';
+  var s = document.createElement('script');
+  s.src = depth + '_sidebar.js';
+  s.defer = true;
+  document.body.appendChild(s);
+})();
+</script>
+<script>
+// Build TOC from h2/h3 inside main
+(function() {
+  const tocList = document.getElementById('tocList');
+  const main = document.querySelector('.main');
+  const headings = main.querySelectorAll('section.level2 > h2, section.level3 > h3');
+  let currentH2Item = null;
+  let currentH2SubList = null;
+
+  headings.forEach(h => {
+    const parent = h.parentElement;
+    const id = parent.id;
+    if (!id) return;
+    let text = h.textContent.trim();
+    const isH2 = h.tagName === 'H2';
+
+    const link = document.createElement('a');
+    link.href = '#' + id;
+    link.textContent = text;
+    link.dataset.target = id;
+
+    const li = document.createElement('li');
+    li.appendChild(link);
+
+    if (isH2) {
+      tocList.appendChild(li);
+      currentH2Item = li;
+      currentH2SubList = null; // lazy-create only if H3 follows
+    } else if (currentH2Item) {
+      if (!currentH2SubList) {
+        currentH2SubList = document.createElement('ul');
+        currentH2Item.appendChild(currentH2SubList);
+      }
+      currentH2SubList.appendChild(li);
+    }
+  });
+})();
+
+// Reading progress
+(function() {
+  const bar = document.getElementById('progressBar');
+  function update() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    bar.style.width = Math.min(100, progress) + '%';
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+
+// Active section highlighting
+(function() {
+  const tocLinks = document.querySelectorAll('#tocList a');
+  const linkMap = {};
+  tocLinks.forEach(a => { linkMap[a.dataset.target] = a; });
+
+  // Map link → its parent h2 LI (so we can expand the right group)
+  const parentH2LiMap = {};
+  document.querySelectorAll('#tocList > li').forEach(h2Li => {
+    const h2Link = h2Li.querySelector(':scope > a');
+    if (!h2Link) return;
+    parentH2LiMap[h2Link.dataset.target] = h2Li;
+    h2Li.querySelectorAll(':scope > ul a').forEach(subA => {
+      parentH2LiMap[subA.dataset.target] = h2Li;
+    });
+  });
+
+  const sections = document.querySelectorAll('.main section.level2, .main section.level3');
+  if (!sections.length) return;
+
+  function clearActive() {
+    document.querySelectorAll('#tocList a.active').forEach(a => a.classList.remove('active'));
+    document.querySelectorAll('#tocList > li.active').forEach(li => li.classList.remove('active'));
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    // Pick the topmost intersecting entry
+    let topEntry = null;
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        if (!topEntry || entry.boundingClientRect.top < topEntry.boundingClientRect.top) {
+          topEntry = entry;
+        }
+      }
+    });
+    if (!topEntry) return;
+    const id = topEntry.target.id;
+    if (!linkMap[id]) return;
+
+    clearActive();
+    linkMap[id].classList.add('active');
+    const parentH2 = parentH2LiMap[id];
+    if (parentH2) {
+      parentH2.classList.add('active');
+      // Also mark the H2 link active if a child is active
+      const h2Link = parentH2.querySelector(':scope > a');
+      if (h2Link && h2Link.dataset.target !== id) {
+        // Keep H2 visually de-emphasized while child is active — just expand
+      }
+    }
+  }, {
+    rootMargin: '-80px 0px -65% 0px',
+    threshold: 0
+  });
+
+  sections.forEach(s => { if (s.id) observer.observe(s); });
+})();
+
+// Smooth TOC click
+document.querySelectorAll('#tocList a').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const id = a.dataset.target;
+    const target = document.getElementById(id);
+    if (target) {
+      const top = target.getBoundingClientRect().top + window.scrollY - 68;
+      window.scrollTo({ top, behavior: 'smooth' });
+      history.replaceState(null, '', '#' + id);
+    }
+  });
+});
+
+// Mobile TOC sheet open/close
+(function() {
+  const trigger = document.getElementById('mobileTocTrigger');
+  const scrim = document.getElementById('mobileTocScrim');
+  const sheet = document.querySelector('.sidebar');
+  if (!trigger || !sheet || !scrim) return;
+
+  function openSheet() {
+    sheet.classList.add('open');
+    scrim.classList.add('open');
+    trigger.classList.add('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSheet() {
+    sheet.classList.remove('open');
+    scrim.classList.remove('open');
+    trigger.classList.remove('hidden');
+    document.body.style.overflow = '';
+  }
+
+  trigger.addEventListener('click', openSheet);
+  scrim.addEventListener('click', closeSheet);
+
+  // Close on TOC link click (after scroll kicks off)
+  document.querySelectorAll('#tocList a').forEach(a => {
+    a.addEventListener('click', () => {
+      if (sheet.classList.contains('open')) {
+        setTimeout(closeSheet, 240);
+      }
+    });
+  });
+
+  // Escape closes
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && sheet.classList.contains('open')) closeSheet();
+  });
+})();
+</script>
+
+</body>
+</html>

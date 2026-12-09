@@ -1,6 +1,16 @@
 {
   "days": [
     {
+      "date": "2026-12-09",
+      "slug": "2026-12-09",
+      "title": "Wednesday, December 9, 2026",
+      "tldr": [
+        "**New partner route:** DataClue seeks stereo egocentric collection businesses, with country-specific accepted-hour quotes and a disclosed 25% commission. Work allocation remains unverified. Official intake",
+        "**December 7:** AMD says it acquired Robotec.ai, adding simulation and hardware-in-the-loop testing. Financial terms were not disclosed. AMD",
+        "**Data efficiency and auditability:** Spirit v1.8 reports better learning from mixed UMI/robot data; FACET keeps filtering and annotations aligned to unchanged source recordings. Spirit, December 2 · FACET, December 5"
+      ]
+    },
+    {
       "date": "2026-12-01",
       "slug": "2026-12-01",
       "title": "Tuesday, December 1, 2026",
@@ -1304,6 +1314,6 @@
       "summary": "May was the month the captured-hours pitch stopped working. NVIDIA's DreamDojo and the PointWorld paper both showed strong manipulation from a few hundred hours plus the right world model, Genesis AI shipped a $200 capture glove, and Scale "
     }
   ],
-  "papers_count": 2010,
-  "updated_at": "2026-12-01T03:41:26Z"
+  "papers_count": 2051,
+  "updated_at": "2026-12-09T01:38:31Z"
 }
