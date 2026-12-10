@@ -1,6 +1,16 @@
 {
   "days": [
     {
+      "date": "2026-12-10",
+      "slug": "2026-12-10",
+      "title": "Thursday, December 10, 2026",
+      "tldr": [
+        "**Vendor request verified:** Sankhya's original household collection post explicitly invites Indian agencies and field teams at **$3 per approved hour**. A separate founder post specifies iPhone 12+, Atlas Capture and monthly payment. This upgrades an earlier indexed lead; it is not an awarded contract. Vendor post · Capture requirements",
+        "**Egocentric annotation:** Memories Replay combines scene, per-hand action, 3D hand, inferred gaze and struggle labels. Its technical report makes important distinctions between annotation benchmarks, inference cost and downstream robot performance. Technical overview, undated",
+        "**December 9:** LatentWorlds announced a **$31M Northzone-led seed** for physical-AI data infrastructure; Reflection Robotics announced **$12M seed funding** and its RM-1 manufacturing model. LatentWorlds release · Reflection release"
+      ]
+    },
+    {
       "date": "2026-12-09",
       "slug": "2026-12-09",
       "title": "Wednesday, December 9, 2026",
@@ -1314,6 +1324,6 @@
       "summary": "May was the month the captured-hours pitch stopped working. NVIDIA's DreamDojo and the PointWorld paper both showed strong manipulation from a few hundred hours plus the right world model, Genesis AI shipped a $200 capture glove, and Scale "
     }
   ],
-  "papers_count": 2051,
-  "updated_at": "2026-12-09T01:38:31Z"
+  "papers_count": 2072,
+  "updated_at": "2026-12-10T05:14:43Z"
 }
