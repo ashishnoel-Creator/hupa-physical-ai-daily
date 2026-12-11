@@ -1,6 +1,16 @@
 {
   "days": [
     {
+      "date": "2026-12-11",
+      "slug": "2026-12-11",
+      "title": "Friday, December 11, 2026",
+      "tldr": [
+        "**Human video is becoming a structured training input.** Horizon Robotics’ HWM-0 reports over 100,000 hours of human, robot and simulation experience. The useful detail is its trajectory checks and timestamped annotation pipeline; these are company-reported training figures, not a purchase order.",
+        "**Newly discovered India vendor route, with availability unresolved:** an Adept GIC employee’s handwritten Live Photo collection invitation explicitly seeks Indian collection businesses. It is an older post, displayed “1mo”; price, volume and deadline are not disclosed. Two related audio invitations are qualified below.",
+        "**More infrastructure for deployment:** Micron is shipping automotive LPDDR6 qualification samples, while UMTRI/Ouster describes a funded path from test-track evaluation to four Ann Arbor intersections. Neither announcement establishes broad production deployment today."
+      ]
+    },
+    {
       "date": "2026-12-10",
       "slug": "2026-12-10",
       "title": "Thursday, December 10, 2026",
@@ -1324,6 +1334,6 @@
       "summary": "May was the month the captured-hours pitch stopped working. NVIDIA's DreamDojo and the PointWorld paper both showed strong manipulation from a few hundred hours plus the right world model, Genesis AI shipped a $200 capture glove, and Scale "
     }
   ],
-  "papers_count": 2072,
-  "updated_at": "2026-12-10T05:14:43Z"
+  "papers_count": 2103,
+  "updated_at": "2026-12-11T03:16:21Z"
 }
