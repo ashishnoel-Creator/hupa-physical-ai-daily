@@ -1,6 +1,16 @@
 {
   "days": [
     {
+      "date": "2026-12-12",
+      "slug": "2026-12-12",
+      "title": "Saturday, December 12, 2026",
+      "tldr": [
+        "**Newly discovered commercial ego vendor request:** an unnamed Upwork buyer invites local agencies worldwide to quote per QC-approved footage hour. The original listing is verified; buyer identity, current allocation and offered rate remain unverified. Listing",
+        "**December 10 catch-up: Black Forest Labs acquired mimic robotics**, combining its models with hands, capture devices and industrial deployment. The issuer describes a nine-figure deal without an exact price. Issuer announcement",
+        "**Capture quality is measurable:** a new UMI study connects pose noise to policy performance, while SHEAR tests force feedback during demonstration collection. Neither supplies a universal acceptance standard. UMI study · SHEAR"
+      ]
+    },
+    {
       "date": "2026-12-11",
       "slug": "2026-12-11",
       "title": "Friday, December 11, 2026",
@@ -1334,6 +1344,6 @@
       "summary": "May was the month the captured-hours pitch stopped working. NVIDIA's DreamDojo and the PointWorld paper both showed strong manipulation from a few hundred hours plus the right world model, Genesis AI shipped a $200 capture glove, and Scale "
     }
   ],
-  "papers_count": 2103,
-  "updated_at": "2026-12-11T03:16:21Z"
+  "papers_count": 2144,
+  "updated_at": "2026-12-12T01:38:54Z"
 }
