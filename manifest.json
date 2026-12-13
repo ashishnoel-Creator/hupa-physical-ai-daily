@@ -1,6 +1,16 @@
 {
   "days": [
     {
+      "date": "2026-12-13",
+      "slug": "2026-12-13",
+      "title": "Sunday, December 13, 2026",
+      "tldr": [
+        "**Two Annolance deadlines need careful reading:** a Vaarta audio test is advertised until **December 13, 6 p.m., timezone unstated**; a six-category ego request seeks **500 approved hours by December 15**. HumanData separately invites India-based vendors into a pre-launch camera assessment, with **proposed $42 per approved hour**, subject to confirmation. Public invitations are verified; allocations and payment performance are not.",
+        "**Catch-up: Kairos 3.2 makes a substantial ego-data release inspectable.** The technical report describes 200,000 training hours; the public dataset contains over 26,000 hours, with source-specific video rights and noncommercial Instruction Tree annotations. These are different corpora, not interchangeable totals.",
+        "**Singapore puts a date and scale on its robot testbed.** JTC’s December 11 announcement targets trials by more than 30 companies and over 50 robots from Q1 2027. Separately, ZaiNar announced $190 million on December 10 for wireless spatial sensing."
+      ]
+    },
+    {
       "date": "2026-12-12",
       "slug": "2026-12-12",
       "title": "Saturday, December 12, 2026",
@@ -1344,6 +1354,6 @@
       "summary": "May was the month the captured-hours pitch stopped working. NVIDIA's DreamDojo and the PointWorld paper both showed strong manipulation from a few hundred hours plus the right world model, Genesis AI shipped a $200 capture glove, and Scale "
     }
   ],
-  "papers_count": 2144,
-  "updated_at": "2026-12-12T01:38:54Z"
+  "papers_count": 2152,
+  "updated_at": "2026-12-13T01:44:12Z"
 }
