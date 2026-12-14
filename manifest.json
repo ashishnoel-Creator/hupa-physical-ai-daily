@@ -1,6 +1,16 @@
 {
   "days": [
     {
+      "date": "2026-12-14",
+      "slug": "2026-12-14",
+      "title": "Monday, December 14, 2026",
+      "tldr": [
+        "**New BARG supplier request: 500,000 hours of ego video**, accepting existing or newly collected footage, with minimum 720p, 2 Mbps and no narration. The original invitation asks vendors to quote per approved hour; funding, allocation and offered price are not disclosed. Separately, Annolance’s 500-approved-hour target is December 15, with timezone and remaining allocation unresolved.",
+        "**December 11 catch-up: Unitree releases RobotSkills.** Its official repository connects agent instructions and tools to real robots, but explicitly says six household skills still await end-to-end hardware validation. Edited demonstrations are not a reliability benchmark.",
+        "**A useful contrast in robot inference:** MIT/CMU’s Workspace Models move expensive visual reasoning into training; HYPRLABS’ December 10 announcement claims a 33-watt computer completed a 20-minute urban route. The former is research; the latter is an issuer claim, not a reproduced benchmark."
+      ]
+    },
+    {
       "date": "2026-12-13",
       "slug": "2026-12-13",
       "title": "Sunday, December 13, 2026",
@@ -1354,6 +1364,6 @@
       "summary": "May was the month the captured-hours pitch stopped working. NVIDIA's DreamDojo and the PointWorld paper both showed strong manipulation from a few hundred hours plus the right world model, Genesis AI shipped a $200 capture glove, and Scale "
     }
   ],
-  "papers_count": 2152,
-  "updated_at": "2026-12-13T01:44:12Z"
+  "papers_count": 2158,
+  "updated_at": "2026-12-14T05:26:06Z"
 }
