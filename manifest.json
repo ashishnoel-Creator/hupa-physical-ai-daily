@@ -1,6 +1,16 @@
 {
   "days": [
     {
+      "date": "2026-12-15",
+      "slug": "2026-12-15",
+      "title": "Tuesday, December 15, 2026",
+      "tldr": [
+        "**Annolance’s first delivery milestone is today.** Its vendor post calls for 500 approved hours by December 15 and 2,000 in total by December 31. The remaining volume and current price are unknown.",
+        "**Cove licenses raw data exclusively.** Encord's updated page explicitly includes vendors with existing recordings. Kinetic Blocks asks sellers to upload full datasets by January 1. Its default licence is non-exclusive. Check which recordings are still available for licensing before considering either route.",
+        "**EgoREACH reports 433 hours across 37 workplace types.** The useful detail for evaluating a collection is how the team checked 3D hand positions against a separate camera system. On six simulated tasks with unfamiliar objects, its pretraining reached 38.3% average success versus 30.5% with EgoDex."
+      ]
+    },
+    {
       "date": "2026-12-14",
       "slug": "2026-12-14",
       "title": "Monday, December 14, 2026",
@@ -1364,6 +1374,6 @@
       "summary": "May was the month the captured-hours pitch stopped working. NVIDIA's DreamDojo and the PointWorld paper both showed strong manipulation from a few hundred hours plus the right world model, Genesis AI shipped a $200 capture glove, and Scale "
     }
   ],
-  "papers_count": 2158,
-  "updated_at": "2026-12-14T05:26:06Z"
+  "papers_count": 2196,
+  "updated_at": "2026-12-15T08:17:06Z"
 }
