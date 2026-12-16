@@ -1,6 +1,16 @@
 {
   "days": [
     {
+      "date": "2026-12-16",
+      "slug": "2026-12-16",
+      "title": "Wednesday, December 16, 2026",
+      "tldr": [
+        "**How much robot time does first-person video save?** In TATE, researchers kept 20 robot demonstrations per task and added 80 corrected human recordings. Mean success on one arm rose from 46.25% to 68.13%. The result covers four tasks.",
+        "**A video judge missed most successes when it saw short, low-resolution clips.** Robotic Reward-R1 recovered 9% of true successes with eight frames at 256 pixels and 83% with 33 frames at 512 pixels. Both settings changed together.",
+        "**Two Tamil projects use different payment units.** OneForma lists $20 per audio hour for tagging. DataForce lists $55 per completed session in Pune. Both recruit individuals."
+      ]
+    },
+    {
       "date": "2026-12-15",
       "slug": "2026-12-15",
       "title": "Tuesday, December 15, 2026",
@@ -1374,6 +1384,6 @@
       "summary": "May was the month the captured-hours pitch stopped working. NVIDIA's DreamDojo and the PointWorld paper both showed strong manipulation from a few hundred hours plus the right world model, Genesis AI shipped a $200 capture glove, and Scale "
     }
   ],
-  "papers_count": 2196,
-  "updated_at": "2026-12-15T08:17:06Z"
+  "papers_count": 2229,
+  "updated_at": "2026-12-16T04:50:34Z"
 }
