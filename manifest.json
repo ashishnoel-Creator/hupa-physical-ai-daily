@@ -1,6 +1,16 @@
 {
   "days": [
     {
+      "date": "2026-12-17",
+      "slug": "2026-12-17",
+      "title": "Thursday, December 17, 2026",
+      "tldr": [
+        "Dhvani’s Project Torque seeks agencies for English-narrated appliance repairs. Its initial target is about 1,200 hours of finished video. CloudPano’s December 10 list included India and Singapore in a shared pool of 60 outdoor slots.",
+        "Persim Labs raised $12 million to train dexterous robots from human video and simulated practice. Aktoria raised $6 million to collect more real robot demonstrations, including in Noida.",
+        "Anneal produces hand poses, camera tracks and action labels from the same video. Its authors report that wrist error fell from 57.9 to 22.5 mm as training grew to 20,000 hours."
+      ]
+    },
+    {
       "date": "2026-12-16",
       "slug": "2026-12-16",
       "title": "Wednesday, December 16, 2026",
@@ -1384,6 +1394,6 @@
       "summary": "May was the month the captured-hours pitch stopped working. NVIDIA's DreamDojo and the PointWorld paper both showed strong manipulation from a few hundred hours plus the right world model, Genesis AI shipped a $200 capture glove, and Scale "
     }
   ],
-  "papers_count": 2229,
-  "updated_at": "2026-12-16T04:50:34Z"
+  "papers_count": 2274,
+  "updated_at": "2026-12-17T03:26:36Z"
 }
