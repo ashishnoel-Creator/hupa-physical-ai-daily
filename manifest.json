@@ -1,6 +1,16 @@
 {
   "days": [
     {
+      "date": "2026-12-18",
+      "slug": "2026-12-18",
+      "title": "Friday, December 18, 2026",
+      "tldr": [
+        "MOVAS AI invites first-person capture teams to quote and share samples. eQOURSE lists India and five Southeast Asian markets for video and image collection. Its vendor screening includes a paid pilot with ten participants. Neither publishes a rate or guarantees volume.",
+        "Unitree released more than 300 hours of G1 demonstrations. Each frame links the operator’s body pose to what the robot saw and did.",
+        "Physical Intelligence puts π1’s task horizon at just under seven minutes of expert work, up from 39 seconds for π0.7. Reuters reports a raise of over $1.5 billion."
+      ]
+    },
+    {
       "date": "2026-12-17",
       "slug": "2026-12-17",
       "title": "Thursday, December 17, 2026",
@@ -1394,6 +1404,6 @@
       "summary": "May was the month the captured-hours pitch stopped working. NVIDIA's DreamDojo and the PointWorld paper both showed strong manipulation from a few hundred hours plus the right world model, Genesis AI shipped a $200 capture glove, and Scale "
     }
   ],
-  "papers_count": 2274,
-  "updated_at": "2026-12-17T03:26:36Z"
+  "papers_count": 2333,
+  "updated_at": "2026-12-18T04:03:36Z"
 }
