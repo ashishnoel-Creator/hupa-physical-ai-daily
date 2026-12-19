@@ -1,6 +1,16 @@
 {
   "days": [
     {
+      "date": "2026-12-19",
+      "slug": "2026-12-19",
+      "title": "Saturday, December 19, 2026",
+      "tldr": [
+        "Multidata AI Enzine lists seven first-person video projects open to partners and one Indian annotation project. Its worldwide commercial brief quotes US$7 per approved hour and live English narration pays US$7–8. The listings give no separate agency fee or guaranteed hours.",
+        "Waterlane AI reports over 100,000 hours of work recordings from more than 1,000 active sites. Its cameras, tactile gloves and grippers share a clock so reviewers can match hand movements to contact.",
+        "FOCUS kept 60% of demonstrations after checking which action cues the robot could see. Across four physical and two simulated tasks, average success rose by 20.5 percentage points."
+      ]
+    },
+    {
       "date": "2026-12-18",
       "slug": "2026-12-18",
       "title": "Friday, December 18, 2026",
@@ -1404,6 +1414,6 @@
       "summary": "May was the month the captured-hours pitch stopped working. NVIDIA's DreamDojo and the PointWorld paper both showed strong manipulation from a few hundred hours plus the right world model, Genesis AI shipped a $200 capture glove, and Scale "
     }
   ],
-  "papers_count": 2333,
-  "updated_at": "2026-12-18T04:03:36Z"
+  "papers_count": 2409,
+  "updated_at": "2026-12-19T04:09:30Z"
 }
