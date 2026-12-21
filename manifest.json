@@ -1,6 +1,16 @@
 {
   "days": [
     {
+      "date": "2026-12-21",
+      "slug": "2026-12-21",
+      "title": "Monday, December 21, 2026",
+      "tldr": [
+        "Field Motion accepts team applications from India. Vendors pay their crews, but Field Motion pays only for approved hours. The monthly hours on the form are estimates supplied by applicants.",
+        "**December 20 catch-up.** Team T missed all six simulated attempts at nesting cups. On the real robot it succeeded 10 times in 14 attempts. The difference changes which task the team would practise next.",
+        "EgoAffordance tested whether models noticed when an action became possible or stopped being possible. The best model got both moments right in only 43.5% of the 301 pairs where the answer changed."
+      ]
+    },
+    {
       "date": "2026-12-19",
       "slug": "2026-12-19",
       "title": "Saturday, December 19, 2026",
@@ -1414,6 +1424,6 @@
       "summary": "May was the month the captured-hours pitch stopped working. NVIDIA's DreamDojo and the PointWorld paper both showed strong manipulation from a few hundred hours plus the right world model, Genesis AI shipped a $200 capture glove, and Scale "
     }
   ],
-  "papers_count": 2409,
-  "updated_at": "2026-12-19T04:09:30Z"
+  "papers_count": 2483,
+  "updated_at": "2026-12-21T13:13:17Z"
 }
