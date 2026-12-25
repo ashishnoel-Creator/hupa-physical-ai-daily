@@ -1,6 +1,16 @@
 {
   "days": [
     {
+      "date": "2026-12-24",
+      "slug": "2026-12-24",
+      "title": "Thursday, December 24, 2026",
+      "tldr": [
+        "Anaxee is shortlisting Indian collection teams. Its December 19 intake covers first-person video, annotation and QA. The usual payment unit is an accepted hour or item. Rates and volume depend on the project.",
+        "CloudPano has marked 51 of 138 activities full. At the December 24 check it still needed 2,132 clips worldwide. India and Singapore remain eligible for selected tasks.",
+        "DexGauge shows what a completion label can miss. Removing touch feedback increased the number of simulated trials that reached every stage, but the robot squeezed too hard in all 20 trials."
+      ]
+    },
+    {
       "date": "2026-12-23",
       "slug": "2026-12-23",
       "title": "Wednesday, December 23, 2026",
@@ -1444,6 +1454,6 @@
       "summary": "May was the month the captured-hours pitch stopped working. NVIDIA's DreamDojo and the PointWorld paper both showed strong manipulation from a few hundred hours plus the right world model, Genesis AI shipped a $200 capture glove, and Scale "
     }
   ],
-  "papers_count": 2607,
-  "updated_at": "2026-12-23T11:34:40Z"
+  "papers_count": 2661,
+  "updated_at": "2026-12-24T19:19:25Z"
 }
