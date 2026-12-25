@@ -1,6 +1,16 @@
 {
   "days": [
     {
+      "date": "2026-12-25",
+      "slug": "2026-12-25",
+      "title": "Friday, December 25, 2026",
+      "tldr": [
+        "**Two India briefs price an approved hour differently.** An industrial pilot offers $3–4 with loaned cameras. Cognegica’s listing offers $3.50 for commercial footage and leaves the iPhone and mount to the supplier. Yugm’s Latin America card shows a December 25 deadline.",
+        "A research team announced 10,000 hours of human demonstrations with inferred robot actions. On a separate test, Blink cut the time needed to label head motion by running expensive tracking on selected frames.",
+        "India committed ₹1,214.33 crore across 23 projects, including Perceptyne and Vyuti Systems. The government gave a cohort total without a robotics breakdown."
+      ]
+    },
+    {
       "date": "2026-12-24",
       "slug": "2026-12-24",
       "title": "Thursday, December 24, 2026",
@@ -1454,6 +1464,6 @@
       "summary": "May was the month the captured-hours pitch stopped working. NVIDIA's DreamDojo and the PointWorld paper both showed strong manipulation from a few hundred hours plus the right world model, Genesis AI shipped a $200 capture glove, and Scale "
     }
   ],
-  "papers_count": 2661,
-  "updated_at": "2026-12-24T19:19:25Z"
+  "papers_count": 2732,
+  "updated_at": "2026-12-25T17:18:11Z"
 }
