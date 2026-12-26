@@ -1,6 +1,16 @@
 {
   "days": [
     {
+      "date": "2026-12-26",
+      "slug": "2026-12-26",
+      "title": "Saturday, December 26, 2026",
+      "tldr": [
+        "A commercial video buyer on Upwork wants local teams to quote **USD per quality-approved hour** across 31 markets. Singapore is listed. India is absent. The buyer leaves the rate and guaranteed volume unspecified.",
+        "Origin Data Lab found that **51% of ten-second windows crossed an action boundary** in one worker’s packing footage. A separate AI review agreed with 49 of 56 sampled action names. Timing needs its own check.",
+        "**December 22 catch-up.** Figure says 400 robots send successes and failures from dishwasher stations every five minutes. The facility lets the team compare learning methods under similar conditions. Transfer to different homes remains unproven."
+      ]
+    },
+    {
       "date": "2026-12-25",
       "slug": "2026-12-25",
       "title": "Friday, December 25, 2026",
@@ -1464,6 +1474,6 @@
       "summary": "May was the month the captured-hours pitch stopped working. NVIDIA's DreamDojo and the PointWorld paper both showed strong manipulation from a few hundred hours plus the right world model, Genesis AI shipped a $200 capture glove, and Scale "
     }
   ],
-  "papers_count": 2732,
-  "updated_at": "2026-12-25T17:18:11Z"
+  "papers_count": 2761,
+  "updated_at": "2026-12-26T04:37:20Z"
 }
