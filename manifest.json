@@ -1,6 +1,16 @@
 {
   "days": [
     {
+      "date": "2026-12-29",
+      "slug": "2026-12-29",
+      "title": "Tuesday, December 29, 2026",
+      "tldr": [
+        "Yugm’s Bengali vendor brief lists **December 31** and pays per approved audio hour. The stated payment date comes before the reporting date. CloudPano now lists 75 activities as full, up from 56 on December 26.",
+        "Shanghai’s plan names first-person video, motion capture, UMI, simulation and teleoperation in the same paragraph. Its target is 20,000 robots in real settings by 2028. Robbyant separately announced a **6 billion yuan Series A**.",
+        "A December 27 study found that almost one in four edited robot videos no longer matched the recorded action. Screening cut that estimate to 3.3% and improved task success in simulation."
+      ]
+    },
+    {
       "date": "2026-12-26",
       "slug": "2026-12-26",
       "title": "Saturday, December 26, 2026",
@@ -1474,6 +1484,6 @@
       "summary": "May was the month the captured-hours pitch stopped working. NVIDIA's DreamDojo and the PointWorld paper both showed strong manipulation from a few hundred hours plus the right world model, Genesis AI shipped a $200 capture glove, and Scale "
     }
   ],
-  "papers_count": 2761,
-  "updated_at": "2026-12-26T04:37:20Z"
+  "papers_count": 2797,
+  "updated_at": "2026-12-29T12:33:08Z"
 }
