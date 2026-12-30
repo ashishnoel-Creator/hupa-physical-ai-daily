@@ -1,6 +1,16 @@
 {
   "days": [
     {
+      "date": "2026-12-30",
+      "slug": "2026-12-30",
+      "title": "Wednesday, December 30, 2026",
+      "tldr": [
+        "Robotics Center accepts collection teams without existing footage. Teams can qualify to record against a buyer brief. No order, country allocation or rate is public.",
+        "A Bengaluru waiter told The Economic Times that Instawork supplied the cameras and workers earned ₹250 per hour. The company is hiring to recruit business sites across India. The worker rate says nothing about what a lab pays per accepted hour.",
+        "A new audit of robot demonstrations found that trimming pauses cut into nearly half the gripper events in a stacking dataset. The arm had stopped moving just as the gripper was about to act."
+      ]
+    },
+    {
       "date": "2026-12-29",
       "slug": "2026-12-29",
       "title": "Tuesday, December 29, 2026",
@@ -1484,6 +1494,6 @@
       "summary": "May was the month the captured-hours pitch stopped working. NVIDIA's DreamDojo and the PointWorld paper both showed strong manipulation from a few hundred hours plus the right world model, Genesis AI shipped a $200 capture glove, and Scale "
     }
   ],
-  "papers_count": 2797,
-  "updated_at": "2026-12-29T12:33:08Z"
+  "papers_count": 2830,
+  "updated_at": "2026-12-30T07:16:00Z"
 }
