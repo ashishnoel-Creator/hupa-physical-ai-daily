@@ -1,6 +1,16 @@
 {
   "days": [
     {
+      "date": "2026-12-31",
+      "slug": "2026-12-31",
+      "title": "Thursday, December 31, 2026",
+      "tldr": [
+        "Yugm’s DataShots brief offers Indian vendors **₹425 per finally approved video hour** for handheld 4K walkthroughs. The first team needs at least ten people delivering four accepted hours each per day. The 500-hour target depends on batch allocation.",
+        "LingYu released 53.05 hours of dual-arm teleoperation. The files preserve when the operator moved, when the robot received a command and what the robot actually did.",
+        "A replay study found that **27% of visually accepted action sequences failed** in simulation. With live feedback from the simulator, the policy succeeded in 71.3% of trials from those failed starting states."
+      ]
+    },
+    {
       "date": "2026-12-30",
       "slug": "2026-12-30",
       "title": "Wednesday, December 30, 2026",
@@ -1494,6 +1504,6 @@
       "summary": "May was the month the captured-hours pitch stopped working. NVIDIA's DreamDojo and the PointWorld paper both showed strong manipulation from a few hundred hours plus the right world model, Genesis AI shipped a $200 capture glove, and Scale "
     }
   ],
-  "papers_count": 2830,
-  "updated_at": "2026-12-30T07:16:00Z"
+  "papers_count": 2886,
+  "updated_at": "2026-12-31T10:31:33Z"
 }
