@@ -1,6 +1,16 @@
 {
   "days": [
     {
+      "date": "2027-01-02",
+      "slug": "2027-01-02",
+      "title": "Saturday, January 2, 2027",
+      "tldr": [
+        "MyTron Labs is seeking paid egocentric collection partners in India, Indonesia, Malaysia, the Philippines, Africa and Latin America. It asks for an active network and iPhone 12 or newer. Vendor rates and assigned hours remain undisclosed.",
+        "A Hebei procurement notice capped UMI collection at **RMB 67.84 per valid hour** and required a year of free corrections per batch. Bidding ended December 27. The ceiling gives a rare view of how a buyer defines the work.",
+        "NYU-FrodoBots-27K pairs incidents with other visits to the same sidewalk across more than 27,000 hours of robot navigation. The comparison tests whether a model can warn in time."
+      ]
+    },
+    {
       "date": "2026-12-31",
       "slug": "2026-12-31",
       "title": "Thursday, December 31, 2026",
@@ -1462,6 +1472,12 @@
   ],
   "monthly_reviews": [
     {
+      "date": "2026-12",
+      "slug": "2026-12",
+      "title": "December 2026 review",
+      "summary": "December made the price of an accepted hour easier to examine. Indian collection briefs spelled out who supplies cameras, what triggers payment and how much work a team must deliver each day. Researchers showed why those terms matter. Corre"
+    },
+    {
       "date": "2026-11",
       "slug": "2026-11",
       "title": "November 2026 review",
@@ -1504,6 +1520,6 @@
       "summary": "May was the month the captured-hours pitch stopped working. NVIDIA's DreamDojo and the PointWorld paper both showed strong manipulation from a few hundred hours plus the right world model, Genesis AI shipped a $200 capture glove, and Scale "
     }
   ],
-  "papers_count": 2886,
-  "updated_at": "2026-12-31T10:31:33Z"
+  "papers_count": 2927,
+  "updated_at": "2027-01-02T07:20:57Z"
 }
